@@ -111,7 +111,7 @@ bool heap_first_lane_for(bool amd, bool wine, std::optional<std::string_view> va
 
 bool heap_first_lane() {
   if (!flavor::kAmd) return false;
-  static const std::optional<std::string> value = env("LARP_HEAP_FIRST_LANE");
+  const std::optional<std::string> value = env("LARP_HEAP_FIRST_LANE");
   return detail::heap_first_lane_for(g_host_amd.load(std::memory_order_relaxed), thread::under_wine(),
                                      value ? std::optional<std::string_view>(*value) : std::nullopt);
 }

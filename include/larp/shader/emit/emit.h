@@ -69,7 +69,7 @@ void set_host_amd(bool on) noexcept;
 // core/flavor.h): a pixel shader's heap index that is neither constant nor NonUniformResourceIndex is read
 // from the first lane before the heap clamp. Without it amdxc64 (RDNA 2, 3 and 4) can make the handle an
 // out-of-bounds view-heap address and remove the device (larp #151, #636). On by default on an AMD host
-// under Windows, off on other hosts and under Wine; `1` / `0` say otherwise (read once). Never in the
+// under Windows, off on other hosts and under Wine; `1` / `0` say otherwise (read at each call, as the Rust). Never in the
 // NVIDIA flavor, whose translation is the release's.
 [[nodiscard]] bool heap_first_lane();
 

@@ -2,6 +2,7 @@
 // that fail where the Rust panics, a sampler's words, an empty container. The
 // modules as a whole are checked against the Rust by `refdiff emit`.
 #include <array>
+#include <cstdlib>
 #include <limits>
 #include <optional>
 #include <span>
@@ -153,6 +154,19 @@ TEST(emit_heap_first_lane_decision) {
       {false, false, "1", true},          {false, true, " 1 ", true},        {false, false, "0", false},
   };
   for (const Case& c : cases) CHECK(heap_first_lane_for(c.amd, c.wine, c.value) == c.on);
+}
+
+// As the AMD line's heap_first_lane_enabled, the variable is read at each call, not once.
+TEST(emit_heap_first_lane_reads_the_variable_each_call) {
+  namespace es = larp::shader::emit;
+  es::set_host_amd(true);
+  _putenv_s("LARP_HEAP_FIRST_LANE", "0");
+  CHECK(!es::heap_first_lane());
+  _putenv_s("LARP_HEAP_FIRST_LANE", "1");
+  CHECK(es::heap_first_lane() == flavor::kAmd);
+  _putenv_s("LARP_HEAP_FIRST_LANE", "");
+  es::set_host_amd(false);
+  CHECK(!es::heap_first_lane());
 }
 
 // The AMD line's heap_handle_first_lane_pixel_only: the first lane is read (WAVE_OPS) only when asked, in a

@@ -83,7 +83,8 @@ if(LARP_RUST_SRC STREQUAL "amd")
   # (the Rust harness's lower_cases.rs) with the switches off, which leaves the optimiser's heap index
   # kinds (no switch in the AMD line either): emit_lower_golden.amd.txt.
   if(TEST refdiff_translate)
-    set_tests_properties(refdiff_translate PROPERTIES ENVIRONMENT "LARP_GOLDEN_FLAVOR=amd;LARP_JOIN_EDGES=;LARP_HEAP_FIRST_LANE=")
+    set_tests_properties(refdiff_translate PROPERTIES ENVIRONMENT "LARP_GOLDEN_FLAVOR=amd"
+      ENVIRONMENT_MODIFICATION "LARP_JOIN_EDGES=unset:;LARP_HEAP_FIRST_LANE=unset:")
   endif()
   if(TEST refdiff_emit_lower)
     set_tests_properties(refdiff_emit_lower PROPERTIES ENVIRONMENT "LARP_GOLDEN_FLAVOR=amd;LARP_JOIN_EDGES=0;LARP_HEAP_FIRST_LANE=0")
